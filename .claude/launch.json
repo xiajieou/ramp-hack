@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "brainrot-game",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4188", "--directory", "/Users/xiajieou/code/ramp/brainrot-game"],
+      "port": 4188,
+      "autoPort": false
+    }
+  ]
+}

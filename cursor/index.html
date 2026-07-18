@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple, accessible BMI calculator using height and weight."
+    />
+    <title>Bodywise — BMI Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="brand" aria-label="Bodywise">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span>Bodywise</span>
+        </div>
+
+        <div class="intro-copy">
+          <p class="eyebrow">Know your numbers</p>
+          <h1 id="page-title">A healthier you starts with a little insight.</h1>
+          <p class="subtitle">
+            Calculate your Body Mass Index in seconds and see what your result
+            means at a glance.
+          </p>
+        </div>
+
+        <div class="metric-strip" aria-label="BMI category overview">
+          <div><strong>&lt; 18.5</strong><span>Underweight</span></div>
+          <div><strong>18.5–24.9</strong><span>Healthy</span></div>
+          <div><strong>25–29.9</strong><span>Overweight</span></div>
+          <div><strong>30+</strong><span>Obese</span></div>
+        </div>
+      </section>
+
+      <section class="calculator-card" aria-labelledby="calculator-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">BMI calculator</p>
+            <h2 id="calculator-title">Enter your details</h2>
+          </div>
+          <div class="unit-switch" aria-label="Choose measurement system">
+            <button class="unit-button active" type="button" data-unit="metric">
+              Metric
+            </button>
+            <button class="unit-button" type="button" data-unit="imperial">
+              Imperial
+            </button>
+          </div>
+        </div>
+
+        <form id="bmi-form" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span>Height</span>
+              <span class="input-wrap">
+                <input
+                  id="height"
+                  name="height"
+                  type="number"
+                  inputmode="decimal"
+                  min="1"
+                  step="0.1"
+                  placeholder="175"
+                  required
+                />
+                <span class="unit-label" id="height-unit">cm</span>
+              </span>
+            </label>
+
+            <label class="field">
+              <span>Weight</span>
+              <span class="input-wrap">
+                <input
+                  id="weight"
+                  name="weight"
+                  type="number"
+                  inputmode="decimal"
+                  min="1"
+                  step="0.1"
+                  placeholder="70"
+                  required
+                />
+                <span class="unit-label" id="weight-unit">kg</span>
+              </span>
+            </label>
+          </div>
+
+          <p class="error-message" id="error-message" role="alert"></p>
+          <button class="calculate-button" type="submit">
+            Calculate my BMI
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="result" id="result" aria-live="polite" hidden>
+          <div class="score-block">
+            <span>Your BMI</span>
+            <strong id="bmi-score">—</strong>
+          </div>
+          <div class="result-copy">
+            <span class="category-badge" id="bmi-category">—</span>
+            <p id="bmi-message"></p>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          BMI is a general screening tool, not a medical diagnosis. Speak with
+          a healthcare professional for personalized advice.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
