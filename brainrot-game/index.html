@@ -390,11 +390,22 @@ function schedBeat() { // lookahead scheduler
 setInterval(schedBeat, 25);
 function speak(txt) {
   if (!voiceOn || muted || !window.speechSynthesis) return;
-  try { window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(txt.replace(/[^\w\s+.!?']/g,''));
-    u.rate=1.3; u.pitch=0.7; u.volume=0.9; window.speechSynthesis.speak(u);
+  try {
+    window.speechSynthesis.cancel();
+    // Chrome silently drops an utterance queued in the same tick as cancel() — defer one tick.
+    setTimeout(() => {
+      if (!voiceOn || muted) return;
+      const u = new SpeechSynthesisUtterance(txt.replace(/[^\w\s+.!?']/g,''));
+      u.rate=1.3; u.pitch=0.7; u.volume=0.9; window.speechSynthesis.speak(u);
+    }, 0);
   } catch(e){}
 }
+// Chrome bug: speechSynthesis silently stops firing after ~15s of activity unless nudged.
+setInterval(() => {
+  if (window.speechSynthesis && window.speechSynthesis.speaking) {
+    window.speechSynthesis.pause(); window.speechSynthesis.resume();
+  }
+}, 4000);
 
 /* ============================================================
    THREE SCENE
